@@ -69,3 +69,7 @@ class Recommendation(BaseModel):
     monthly_cost: float
     pros: list[str] = Field(default_factory=list)
     limits: list[str] = Field(default_factory=list)
+    breakdown: dict[str, float] = Field(
+        default_factory=dict,
+        description="Signed points per criterion: quality/privacy/ram/context/cost",
+    )
