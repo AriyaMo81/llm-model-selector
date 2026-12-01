@@ -2,7 +2,7 @@
 
 import httpx
 
-from app.ollama import OllamaStatus, detect_ollama, is_installed
+from app.clients.ollama import OllamaStatus, detect_ollama, is_installed
 
 
 class FakeResponse:

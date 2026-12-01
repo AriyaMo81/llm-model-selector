@@ -7,8 +7,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-from app.models import ModelSpec, UserNeeds
-
+from app.schemas import ModelSpec, UserNeeds
 TOKENS_PER_PRICE_UNIT = 1_000_000
 
 

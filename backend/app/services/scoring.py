@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from app.catalog import load_catalog
-from app.models import ModelKind, ModelSpec, PrivacyLevel, Recommendation, UserNeeds
-from app.pricing import estimate_cost
+from app.schemas import ModelKind, ModelSpec, PrivacyLevel, Recommendation, UserNeeds
+from app.services.pricing import CostBreakdown, estimate_cost
 
 QUALITY_MAX = 50.0
 PRIVACY_HIGH_BONUS = 25.0

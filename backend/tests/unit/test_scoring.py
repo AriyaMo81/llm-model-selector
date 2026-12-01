@@ -3,9 +3,9 @@
 import pytest
 
 from app.catalog import load_catalog
-from app.models import ModelKind, ModelSpec, PrivacyLevel, TaskType, UserNeeds
-from app.pricing import estimate_cost
-from app.scoring import RAM_PENALTY, rank_models, score_model
+from app.schemas import ModelKind, ModelSpec, PrivacyLevel, TaskType, UserNeeds
+from app.services.pricing import estimate_cost
+from app.services.scoring import RAM_PENALTY, rank_models, score_model
 
 
 def make_model(**overrides) -> ModelSpec:

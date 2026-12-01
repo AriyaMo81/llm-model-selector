@@ -1,7 +1,6 @@
 """Detect locally installed Ollama models.
 
-This module NEVER raises: every failure becomes a readable warning,
-because a missing Ollama must not stop the program.
+This module NEVER raises: every failure becomes a readable warning.
 """
 
 from __future__ import annotations
@@ -9,8 +8,7 @@ from __future__ import annotations
 import httpx
 from pydantic import BaseModel, Field
 
-OLLAMA_BASE_URL = "http://localhost:11434"
-TIMEOUT_SECONDS = 2.0
+from app.config import settings
 
 
 class OllamaStatus(BaseModel):
@@ -22,10 +20,12 @@ class OllamaStatus(BaseModel):
 
 
 def detect_ollama(
-    base_url: str = OLLAMA_BASE_URL,
-    timeout: float = TIMEOUT_SECONDS,
+    base_url: str | None = None,
+    timeout: float | None = None,
 ) -> OllamaStatus:
     """GET /api/tags and return installed model names, or a readable warning."""
+    base_url = base_url or settings.ollama_base_url
+    timeout = timeout or settings.ollama_timeout
     url = base_url.rstrip("/") + "/api/tags"
     try:
         response = httpx.get(url, timeout=timeout)
@@ -68,7 +68,7 @@ def _norm(name: str) -> str:
 
 
 def is_installed(model_name: str, status: OllamaStatus) -> bool:
-    """Match catalog names against Ollama tags (qwen2.5:7b ~ qwen2.5:7b-instruct-q4_K_M)."""
+    """Match catalog names against Ollama tags."""
     target = _norm(model_name)
     for raw in status.models:
         name = _norm(raw)

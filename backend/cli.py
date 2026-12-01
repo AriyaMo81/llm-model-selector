@@ -12,10 +12,10 @@ import sys
 
 from pydantic import ValidationError
 
-from app.models import ModelKind, PrivacyLevel, Recommendation, TaskType, UserNeeds
-from app.ollama import OllamaStatus, detect_ollama, is_installed
-from app.pricing import monthly_tokens, required_context
-from app.scoring import rank_models
+from app.schemas import ModelKind, PrivacyLevel, Recommendation, TaskType, UserNeeds
+from app.clients.ollama import OllamaStatus, detect_ollama, is_installed
+from app.services.pricing import monthly_tokens, required_context
+from app.services.scoring import rank_models
 
 TASK_ALIASES = {
     "summary": "summarization",

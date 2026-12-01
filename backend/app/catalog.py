@@ -5,10 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from app.models import ModelSpec
+from app.schemas import ModelSpec
 
-CATALOG_PATH = Path(__file__).parent / "data" / "catalog.json"
-
+CATALOG_PATH = Path(__file__).parent.parent / "data" / "catalog.json"
 
 def load_catalog(path: Path = CATALOG_PATH) -> list[ModelSpec]:
     """Read the catalog file and return validated model specs.
