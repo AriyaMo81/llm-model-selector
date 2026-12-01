@@ -1,0 +1,73 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Vazirmatn, Tahoma, system-ui, sans-serif;
+  background: #0f172a; color: #e2e8f0;
+  line-height: 1.6; direction: rtl;
+}
+
+.app { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+header { text-align: center; margin-bottom: 30px; }
+header h1 { font-size: 2rem; margin-bottom: 10px; }
+header p { color: #94a3b8; }
+
+.form {
+  background: #1e293b; padding: 20px;
+  border-radius: 12px; margin-bottom: 20px;
+}
+.form h2 { margin-bottom: 15px; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px; margin-bottom: 20px;
+}
+
+.form label { display: block; font-size: 0.9rem; color: #94a3b8; margin-bottom: 5px; }
+.form input, .form select {
+  width: 100%; padding: 10px; border: 1px solid #334155;
+  border-radius: 8px; background: #0f172a; color: #e2e8f0; font-size: 1rem;
+}
+.form button {
+  width: 100%; padding: 12px; background: #38bdf8; color: #0f172a;
+  border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer;
+}
+.form button:hover { background: #0ea5e9; }
+
+.ollama-status { padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9rem; }
+.ollama-status.ok { background: #064e3b; border: 1px solid #10b981; }
+.ollama-status.warn { background: #78350f; border: 1px solid #f59e0b; }
+
+.loading, .error { text-align: center; padding: 20px; margin: 20px 0; border-radius: 8px; }
+.loading { background: #1e293b; }
+.error { background: #7f1d1d; border: 1px solid #ef4444; }
+
+.results h2 { margin-bottom: 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+.model-card { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+.model-card .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.model-card h3 { font-size: 1.2rem; }
+.model-card .kind { background: #334155; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; }
+.model-card .badge {
+  background: #10b981; color: white; padding: 2px 8px;
+  border-radius: 12px; font-size: 0.7rem; margin-right: 8px;
+}
+
+.score-label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.bar { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; margin-bottom: 15px; }
+.bar .fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #10b981); }
+.cost { margin-bottom: 15px; font-size: 0.9rem; }
+
+.model-card h4 { font-size: 0.9rem; margin: 10px 0; color: #94a3b8; }
+.grid-small { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.criterion {
+  background: #0f172a; padding: 6px; border-radius: 6px;
+  display: flex; justify-content: space-between; font-size: 0.85rem;
+}
+.criterion.negative { color: #ef4444; }
+
+.pros, .limits { list-style: none; font-size: 0.85rem; }
+.pros li, .limits li { margin-bottom: 5px; }
+
+footer { text-align: center; margin-top: 30px; padding: 20px; color: #94a3b8; font-size: 0.85rem; }
